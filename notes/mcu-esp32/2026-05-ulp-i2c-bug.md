@@ -11,8 +11,8 @@ Calling the ULP RISC-V function `ulp_riscv_i2c_master_read_from_device`, if an e
 
 When this error is triggered, master completely loses tracking of its state, resulting in the following pattern
 1. Driver repeats the invalid address+register sequence exactly 48 times.
-2. Transaction registers clear out, forcing continuous broadcast to address `0x00` and register `0x00` exactly 64 times.
-3. Once the target stops responding to the `0x00` address, the data and addresses transmitted become entirely random.
+2. Transaction registers clear out, forcing continuous broadcast to address 0x00 and register 0x00 exactly 64 times.
+3. Once the target stops responding to the 0x00 address, the data and addresses transmitted become entirely random.
 4. At a bus speed of 100 kHz, the entire process runs unthrottled for precisely 3684 ms before execution freezes completely.
 
 ---
@@ -31,7 +31,7 @@ esp_err_t ulp_riscv_i2c_master_read_from_device(uint8_t *data_rd, size_t size)
 // ...
 ```
 
-Inside ulp_riscv_i2c_wait_for_interrupt, the status register logic was structured as follows
+Inside `ulp_riscv_i2c_wait_for_interrupt`, the status register logic was structured as follows
 
 ```c
 static inline int32_t ulp_riscv_i2c_wait_for_interrupt(int32_t cycles_to_wait)
@@ -59,9 +59,9 @@ static inline int32_t ulp_riscv_i2c_wait_for_interrupt(int32_t cycles_to_wait)
 ---
 
 ## Root Cause
-The legacy structure of ulp_riscv_i2c_wait_for_interrupt used an else if block that prioritized success flags (RX_DATA_INT_ST / TX_DATA_INT_ST) over hardware error flags.
+The legacy structure of `ulp_riscv_i2c_wait_for_interrupt` used an else if block that prioritized success flags (`RX_DATA_INT_ST` / `TX_DATA_INT_ST`) over hardware error flags.
 
-When an external slave issues a NAK specifically during data transmission, both the error bits and the data status flags raised simultaneously in the RTC_I2C_INT_ST_REG register. Because the success condition was executed first completely skipping the error check.
+When an external slave issues a NAK specifically during data transmission, both the error bits and the data status flags raised simultaneously in the `RTC_I2C_INT_ST_REG` register. Because the success condition was executed first completely skipping the error check.
 
 This masked the data NAK, causing the calling application loop believing data was read, advancing memory pointers and generating bus corruption for 3684 ms until the timeout or software panic.
 
