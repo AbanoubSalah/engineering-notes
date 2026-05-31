@@ -15,7 +15,7 @@ Topics include:
 
 ## Investigation Process
 
-Most notes follow the same workflow
+Most notes follow the same workflow:
 
 1. Reproduce the issue
 2. Capture observations
@@ -54,4 +54,4 @@ Most notes follow the same workflow
 
 ---
 
-For questions, open an issue or connect through my GitHub profile.
+*For questions, open an issue or connect through my GitHub profile.*
