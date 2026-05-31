@@ -33,18 +33,18 @@ void delay_ms(uint32_t x)
 
 Compiled with: `arm-none-eabi-gcc -S -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -O0 func.c`
 
-Going through assembly instruction and referencing "ARM Technical Reference Manual" the total execution cycles `$C_{total}` can be calculated as a function of the outer loop `$I_{max} = 140 = 0x8C` and the inner loop input parameter `x`:
+Going through assembly instruction and referencing "ARM Technical Reference Manual" the total execution cycles $C_{total}$ can be calculated as a function of the outer loop $I_{max} = 140 = 0x8C$ and the inner loop input parameter $x$:
 
-`$C_{total} = 1820x + 3087`
+$$C_{total} = 1820x + 3087$$
 
-At frequency `f = 8 MHz`, a `1 ms` delay requires about `8,000 clock cycles`. Solving for integer `x`
+At frequency $f = 8 MHz$, a 1 ms delay requires about 8,000 clock cycles. Solving for integer $x$
 
-`8000 = 1820x + 3087 -> x = 3`
+$$8000 = 1820x + 3087 \rightarrow x = 3$$
 
 ### Parameter Breakdown:
 
-* **1820x**: Total cost of the unoptimized `-O0` inner loop body `13 cycles per iteration * 140 iterations`.
-* **3087**: Total overhead constant combining outer loop boundary tests, unconditional initial jumps, and the function stack frame epilogue.
+* **$1820x$**: Total cost of the unoptimized (`-O0`) inner loop body ($13$ cycles per iteration $\times$ $140$ iterations).
+* **$3087$**: Total overhead constant combining outer loop boundary tests, unconditional initial jumps, and the function stack frame epilogue.
 
 ```asm
 delay_ms:
@@ -85,17 +85,17 @@ delay_ms:
 
 While this formula valid for specific compiler flags, these physical constraints must be kept in mind
 
-* **Compiler Optimization:** This model is sensitive to optimization levels `-O0` vs `-O3`. If optimization is turned on, GCC may optimize the loop away entirely or unroll it, invalidating the formula.
-* **Flash Memory Latency (Wait States):** The STM32F401 uses wait states (ART Accelerator) when running at higher frequencies (up to 84 MHz). If instructions are not cached, flash wait states will add arbitrary clock cycles to the loop execution.
+* **Compiler Optimization:** This model is sensitive to optimization levels (`-O0`) vs (`-O3`). If optimization is turned on, GCC may optimize the loop away entirely or unroll it, invalidating the formula.
+* **Flash Memory Latency (Wait States):** The STM32F401 uses wait states (ART Accelerator) when running at higher frequencies (up to $84$ MHz). If instructions are not cached, flash wait states will add arbitrary clock cycles to the loop execution.
 
 ### Volatile Keyword & Determinism
 
-To prevent the compiler from optimizing out a blocking delay loop during aggressive compilation stages `-Os`, `-O2`, `-O3`, the loop counter variables must be declared as `volatile`.
+To prevent the compiler from optimizing out a blocking delay loop during aggressive compilation stages (`-Os`, `-O2`, `-O3`), the loop counter variables must be declared as (`volatile`).
 
-While `volatile` forces the compiler to generate raw memory access instructions on every single iteration, the timing constants fold across optimization tiers
+While (`volatile`) forces the compiler to generate raw memory access instructions on every single iteration, the timing constants fold across optimization tiers
 
-* `-O0` The cycle count reflects inefficient stack-reloading behavior making execution slow.
-* `-O3`/`-Os` The loop structure is maintained because `volatile` modifier, but compiler optimizes register assignments and pipeline sequencing. This drastically cuts the per-loop cycle budget, shifts your derived formula constants, and introduces execution timing variations based entirely on how the compiler structures the loop branches.
+* (`-O0`) The cycle count reflects inefficient stack-reloading behavior making execution slow.
+* (`-O3`/`-Os`) The loop structure is maintained because (`volatile`) modifier, but compiler optimizes register assignments and pipeline sequencing. This drastically cuts the per-loop cycle budget, shifts your derived formula constants, and introduces execution timing variations based entirely on how the compiler structures the loop branches.
 
 ---
 
@@ -105,7 +105,7 @@ Changing optimization flags or introducing volatile shifts the instruction dynam
 
 Software-blocking loops best be avoided for precise timing applications.
 
-Alternatively, hardware timers like the Cortex-M SysTick should be used.
+Alternatively, hardware timers like the *Cortex-M SysTick* should be used.
 
 ```c
 // A reliable, hardware-backed microsecond delay that never changes with compiler optimization
