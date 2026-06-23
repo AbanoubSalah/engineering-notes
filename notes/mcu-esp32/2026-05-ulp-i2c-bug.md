@@ -1,7 +1,7 @@
 # ULP-I2C Bug
 
-**Component:** ESP-IDF v6.1-dev ULP Core / RISC-V I2C Driver   
-**Upstream Status:** 🟣 **Merged Pull Request:** [ESP-IDF #18628](https://github.com/espressif/esp-idf/issues/18628)  
+**Component:** ESP-IDF v6.1-dev ULP Core / RISC-V I2C Driver  
+[Issue #18628](https://github.com/espressif/esp-idf/issues/18628) and [PR #18664](https://github.com/espressif/esp-idf/pull/18664) 🟣 **Merged**  
 
 ## Trigger Event
 
