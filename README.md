@@ -52,6 +52,7 @@ Most notes follow the same workflow:
 
 | Note / Investigation | Target Hardware | Core Domain | Upstream Status |
 | :--- | :--- | :--- | :--- |
+| 🔗 [Microcorruption/MSP430 binary analysis](./notes/firmware-security/Microcorruption/README.md) | MSP430 | Reverse Engineering / Root Cause Analysis | 📝 Internal Note |
 | 🔗 [UART Driver Interrupt Threshold Setting Bug](./notes/mcu-esp32/2026-05-uart-driver-interrupt-threshold-setting-bug.md) | ESP32 | Low-level Drivers / UART | 🟣 **PR Merged** (#18677) |
 | 🔗 [ULP I2C Bug Isolation](./notes/mcu-esp32/2026-05-ulp-i2c-bug.md) | ESP32 | Low-level Drivers / I2C | 🟣 **PR Merged** (#18628) |
 | 🔗 [RS485 Hardware Interface](./notes/mcu-esp32/2026-04-esp32s3-rs485-hardware-interface.md) | ESP32-S3-WROOM-1 | EMI / Modbus RTU | 📝 Internal Note |
